@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Postman environment files with real credentials
+# (The template in environments/ is safe to commit; local overrides are not)
+environments/*_local.json
+environments/*_personal.json
+
+# Node modules (if using Newman or other tooling)
+node_modules/
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+*.orig
