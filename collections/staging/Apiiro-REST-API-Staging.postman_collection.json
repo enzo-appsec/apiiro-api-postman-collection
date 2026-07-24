@@ -1,0 +1,5124 @@
+{
+	"info": {
+		"name": "Apiiro REST API - Staging",
+		"_postman_id": "apiiro-rest-api-collection-staging",
+		"description": "STAGING collection — pre-tuned for the app-staging.apiiro.com environment. Intended for internal use (colleagues testing against staging), not for customer handoff. For the customer-facing, production-tuned collection, use collections/Apiiro-REST-API.postman_collection.json instead.\n\nApiiro REST API collection generated from the official OpenAPI spec (https://docs.apiiro.com/openapi.yaml).\n\nSETUP:\n1. Open the collection > Variables tab.\n2. Set `apiToken` to your Apiiro access token (Apiiro UI: Settings > Access permissions > Access tokens).\n3. `baseUrl` defaults to the staging environment (https://app-staging.apiiro.com). Change it if you need to point at a different environment.\n\nAUTH: Bearer token, applied at the collection level and inherited by every request.\n\nNOTE: The OpenAPI spec lists several sub-resource operations (get-by-id, change status, change risk level, monitor/unmonitor, tag add/remove, etc.) under the same base path. For those, the relevant path parameter (e.g. :key) has been appended to the URL so the request is usable. Confirm the exact sub-path against the live reference at https://docs.apiiro.com/api if a call returns 404.\n\nGenerated: 2026-07-24 (staging variant of the 2026-06-22 prod collection)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{apiToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://app-staging.apiiro.com",
+			"type": "string"
+		},
+		{
+			"key": "apiToken",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "All",
+			"item": [
+				{
+					"name": "List risks V1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get risk based on risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks`"
+					},
+					"response": []
+				},
+				{
+					"name": "Change the status of a risk",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/risks`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change risk level between low to critical",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/risks`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by repository",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/stats/repositories?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"stats",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/stats/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/stats/applications?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"stats",
+								"applications"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/stats/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application group",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/stats/applicationGroups?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"stats",
+								"applicationGroups"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/stats/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risks V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v2/risks`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "ApiiroQL Query",
+			"item": [
+				{
+					"name": "Execute ApiiroQL queries",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/apiiroql/query",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"apiiroql",
+								"query"
+							]
+						},
+						"description": "`POST /rest-api/v1/apiiroql/query`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Application Groups",
+			"item": [
+				{
+					"name": "List application groups",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applicationGroups?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applicationGroups"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "Create an application group",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applicationGroups",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applicationGroups"
+							]
+						},
+						"description": "`POST /rest-api/v1/applicationGroups`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get application group by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applicationGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applicationGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "Update application group",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applicationGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applicationGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/applicationGroups`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete application group",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applicationGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applicationGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/applicationGroups`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Application Profiles",
+			"item": [
+				{
+					"name": "List application profiles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/profiles?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								"profiles"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applications/profiles`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get application profile by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/profiles/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								"profiles",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applications/profiles`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Applications",
+			"item": [
+				{
+					"name": "List applications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "Create application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications"
+							]
+						},
+						"description": "`POST /rest-api/v1/applications`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get application by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "Update application",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/applications`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete application",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "List application tags",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "Add tag to application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`POST /rest-api/v1/applications`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove tag from application",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/applications/:key/:tagName",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"applications",
+								":key",
+								":tagName"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								},
+								{
+									"key": "tagName",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/applications`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Audit Logs",
+			"item": [
+				{
+					"name": "List audit logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/auditLogs?filters=&search=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"auditLogs"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "search",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/auditLogs`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Build Scan",
+			"item": [
+				{
+					"name": "Trigger a build scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/buildScan/builds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"buildScan",
+								"builds"
+							]
+						},
+						"description": "`POST /rest-api/v1/buildScan/builds`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get build scan result V1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/buildScan/builds/:buildId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"buildScan",
+								"builds",
+								":buildId"
+							],
+							"variable": [
+								{
+									"key": "buildId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/buildScan/builds`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get build scan result V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/buildScan/builds/:buildId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"buildScan",
+								"builds",
+								":buildId"
+							],
+							"variable": [
+								{
+									"key": "buildId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/buildScan/builds`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CI/CD",
+			"item": [
+				{
+					"name": "Creates a build indication",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/cicd/builds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"cicd",
+								"builds"
+							]
+						},
+						"description": "`POST /rest-api/v1/cicd/builds`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Creates a deployment indication",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/cicd/deployments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"cicd",
+								"deployments"
+							]
+						},
+						"description": "`POST /rest-api/v1/cicd/deployments`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Connectors",
+			"item": [
+				{
+					"name": "List connectors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/connectors?next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"connectors"
+							],
+							"query": [
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/connectors`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get connector by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/connectors/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"connectors",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/connectors`"
+					},
+					"response": []
+				},
+				{
+					"name": "Update connector token",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/connectors/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"connectors",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/connectors`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Diff Scan",
+			"item": [
+				{
+					"name": "Trigger a diff scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/diffScans",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"diffScans"
+							]
+						},
+						"description": "`POST /rest-api/v1/diffScans`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirms completion of finding upload process",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/diffScans/:diffScanId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"diffScans",
+								":diffScanId"
+							],
+							"variable": [
+								{
+									"key": "diffScanId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/diffScans`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get diff scan result V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/diffScans/:diffScanRequestId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"diffScans",
+								":diffScanRequestId"
+							],
+							"variable": [
+								{
+									"key": "diffScanRequestId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/diffScans`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Engagements",
+			"item": [
+				{
+					"name": "List engagements",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/engagements?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"engagements"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/engagements`"
+					},
+					"response": []
+				},
+				{
+					"name": "Create an engagement",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/engagements",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"engagements"
+							]
+						},
+						"description": "`POST /rest-api/v1/engagements`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get engagement by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/engagements/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"engagements",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/engagements`"
+					},
+					"response": []
+				},
+				{
+					"name": "Update an engagement",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/engagements/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"engagements",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/engagements`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete an engagement",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/engagements/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"engagements",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/engagements`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Findings",
+			"item": [
+				{
+					"name": "Upload SAST/SCA findings from an external tool",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/findings/report",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"findings",
+								"report"
+							]
+						},
+						"description": "`POST /rest-api/v1/findings/report`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Foreign Entities",
+			"item": [
+				{
+					"name": "List manually matched foreign entities",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/findings/report/:provider?pageSize=&skip=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"findings",
+								"report",
+								":provider"
+							],
+							"query": [
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							],
+							"variable": [
+								{
+									"key": "provider",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/findings/report`"
+					},
+					"response": []
+				},
+				{
+					"name": "Manually match foreign entities to monitored repositories",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/foreignEntities/match",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"foreignEntities",
+								"match"
+							]
+						},
+						"description": "`POST /rest-api/v1/foreignEntities/match`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Foreign Reports",
+			"item": [
+				{
+					"name": "Upload security findings from an external tool",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/foreignReports",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"foreignReports"
+							]
+						},
+						"description": "`POST /rest-api/v1/foreignReports`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "General Findings",
+			"item": [
+				{
+					"name": "Add or replace general findings for a single system",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/generalFindings/update",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"generalFindings",
+								"update"
+							]
+						},
+						"description": "`POST /rest-api/v1/generalFindings/update`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete general findings for a single system",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/generalFindings/delete",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"generalFindings",
+								"delete"
+							]
+						},
+						"description": "`POST /rest-api/v1/generalFindings/delete`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Inventory",
+			"item": [
+				{
+					"name": "List inventory items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/inventory?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"inventory"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/inventory`"
+					},
+					"response": []
+				},
+				{
+					"name": "Upsert secret validity",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/inventory/:secretSha",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"inventory",
+								":secretSha"
+							],
+							"variable": [
+								{
+									"key": "secretSha",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`POST /rest-api/v1/inventory`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dismiss secret validity override",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/inventory/:secretSha",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"inventory",
+								":secretSha"
+							],
+							"variable": [
+								{
+									"key": "secretSha",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/inventory`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get secret validity override",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/inventory/:secretSha",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"inventory",
+								":secretSha"
+							],
+							"variable": [
+								{
+									"key": "secretSha",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/inventory`"
+					},
+					"response": []
+				},
+				{
+					"name": "Export SBOM",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/inventory/sbom?scopeType=&scopeKey=&format=&version=&excludeVulnerabilities=&excludeDevDeps=&excludeNotUsedInCode=&excludeInternal=&excludeTransitive=&redactVendorIdentity=&sbomVersionVisibility=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"inventory",
+								"sbom"
+							],
+							"query": [
+								{
+									"key": "scopeType",
+									"value": "",
+									"disabled": false,
+									"description": "(required) "
+								},
+								{
+									"key": "scopeKey",
+									"value": "",
+									"disabled": false,
+									"description": "(required) "
+								},
+								{
+									"key": "format",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "version",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "excludeVulnerabilities",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "excludeDevDeps",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "excludeNotUsedInCode",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "excludeInternal",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "excludeTransitive",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "redactVendorIdentity",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "sbomVersionVisibility",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/inventory/sbom`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Managed Semgrep",
+			"item": [
+				{
+					"name": "Update managed Semgrep rules from a Git repository",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/semgrepConfiguration/rules-git-snapshot?url=&providerRepositoryKey=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"semgrepConfiguration",
+								"rules-git-snapshot"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "providerRepositoryKey",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`POST /rest-api/v1/semgrepConfiguration/rules-git-snapshot`"
+					},
+					"response": []
+				},
+				{
+					"name": "Upload managed Semgrep rules from a TAR archive",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/semgrepConfiguration/rules-tar-snapshot",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"semgrepConfiguration",
+								"rules-tar-snapshot"
+							]
+						},
+						"description": "`POST /rest-api/v1/semgrepConfiguration/rules-tar-snapshot`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get managed Semgrep configuration",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/semgrepConfiguration/semgrep-configuration",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"semgrepConfiguration",
+								"semgrep-configuration"
+							]
+						},
+						"description": "`GET /rest-api/v1/semgrepConfiguration/semgrep-configuration`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Manual Assessments",
+			"item": [
+				{
+					"name": "List risk statistics by repository",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/manualAssessments/stats/repositories?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"manualAssessments",
+								"stats",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/manualAssessments/stats/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/manualAssessments/stats/applications?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"manualAssessments",
+								"stats",
+								"applications"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/manualAssessments/stats/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application group",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/manualAssessments/stats/applicationGroups?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"manualAssessments",
+								"stats",
+								"applicationGroups"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/manualAssessments/stats/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "List Manual Assessment risks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/manualAssessments?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"manualAssessments"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/manualAssessments`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Manual Assessment risk based on risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/manualAssessments/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"manualAssessments",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/manualAssessments`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Organizational Teams",
+			"item": [
+				{
+					"name": "List organizational teams",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/teams`"
+					},
+					"response": []
+				},
+				{
+					"name": "Create organizational team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams"
+							]
+						},
+						"description": "`POST /rest-api/v1/teams`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get organizational team by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/teams`"
+					},
+					"response": []
+				},
+				{
+					"name": "Update organizational team",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/teams`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete organizational team",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/teams`"
+					},
+					"response": []
+				},
+				{
+					"name": "List organizational team tags",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/teams`"
+					},
+					"response": []
+				},
+				{
+					"name": "Add tag to organizational team",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`POST /rest-api/v1/teams`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove tag from an organizational team",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/teams/:key/:tagName",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"teams",
+								":key",
+								":tagName"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								},
+								{
+									"key": "tagName",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/teams`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "OSS",
+			"item": [
+				{
+					"name": "List OSS Security risks V1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/oss`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get risk based on risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/oss`"
+					},
+					"response": []
+				},
+				{
+					"name": "Change the status of a risk",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/risks/oss`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change risk level between low to critical",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/risks/oss`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by repository",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss/stats/repositories?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss",
+								"stats",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/oss/stats/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss/stats/applications?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss",
+								"stats",
+								"applications"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/oss/stats/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application group",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/oss/stats/applicationGroups?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"oss",
+								"stats",
+								"applicationGroups"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/oss/stats/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "List OSS Security risks V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks/oss?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks",
+								"oss"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v2/risks/oss`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Project Coverage",
+			"item": [
+				{
+					"name": "Scanning tool project coverage",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/coverage/projects?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"coverage",
+								"projects"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/coverage/projects`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pull Request Diff Scan",
+			"item": [
+				{
+					"name": "Trigger a diff scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/pullRequestScans",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"pullRequestScans"
+							]
+						},
+						"description": "`POST /rest-api/v1/pullRequestScans`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirms completion of finding upload process",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/pullRequestScans/:diffScanId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"pullRequestScans",
+								":diffScanId"
+							],
+							"variable": [
+								{
+									"key": "diffScanId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/pullRequestScans`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get diff scan result V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/pullRequestScans/:diffScanRequestId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"pullRequestScans",
+								":diffScanRequestId"
+							],
+							"variable": [
+								{
+									"key": "diffScanRequestId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/pullRequestScans`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pull Requests",
+			"item": [
+				{
+					"name": "List pull requests",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/pullRequests?filters=&lookBackDays=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"pullRequests"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "lookBackDays",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/pullRequests`"
+					},
+					"response": []
+				},
+				{
+					"name": "List statistics by repository",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/pullRequests/stats/repositories?filters=&lookBackDays=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"pullRequests",
+								"stats",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "lookBackDays",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/pullRequests/stats/repositories`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Repositories",
+			"item": [
+				{
+					"name": "List repositories V1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/repositories?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "Monitor repository",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/repositories/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"repositories",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "Unmonitor repository",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/repositories/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"repositories",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "Monitor repository branch",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/repositories/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"repositories",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/repositories`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unmonitor repository branch",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/repositories/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"repositories",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/repositories`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get a repository based on repository ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/repositories/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"repositories",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "List repositories V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/repositories?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v2/repositories`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Repository Coverage",
+			"item": [
+				{
+					"name": "Scanning tool repository coverage",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/coverage/repositories?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"coverage",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/coverage/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "Repository coverage providers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/coverage/repositories/providers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"coverage",
+								"repositories",
+								"providers"
+							]
+						},
+						"description": "`GET /rest-api/v1/coverage/repositories/providers`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Risk Lifecycle",
+			"item": [
+				{
+					"name": "List all risks from lifecycle data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risk-lifecycle?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risk-lifecycle"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risk-lifecycle`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get risk lifecycle data by risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risk-lifecycle/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risk-lifecycle",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risk-lifecycle`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Roles",
+			"item": [
+				{
+					"name": "List roles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/roles`"
+					},
+					"response": []
+				},
+				{
+					"name": "Create role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles"
+							]
+						},
+						"description": "`POST /rest-api/v1/roles`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get role by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/roles`"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete role by key",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/roles`"
+					},
+					"response": []
+				},
+				{
+					"name": "Assign group to role",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/roles`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unassign group from role",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/roles`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Role permission",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roles/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roles",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/roles`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SAST",
+			"item": [
+				{
+					"name": "List SAST Security risks V1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/sast`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get risk based on risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/sast`"
+					},
+					"response": []
+				},
+				{
+					"name": "Change the status of a risk",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/risks/sast`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change risk level between low to critical",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/risks/sast`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by repository",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast/stats/repositories?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast",
+								"stats",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/sast/stats/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast/stats/applications?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast",
+								"stats",
+								"applications"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/sast/stats/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application group",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/sast/stats/applicationGroups?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"sast",
+								"stats",
+								"applicationGroups"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/sast/stats/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "List SAST Security risks V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks/sast?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks",
+								"sast"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v2/risks/sast`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SCM Repositories",
+			"item": [
+				{
+					"name": "List SCM repositories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/ScmRepositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "Search SCM repositories by tags",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": false,
+									"description": "(required) "
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/ScmRepositories/searchByTag`"
+					},
+					"response": []
+				},
+				{
+					"name": "Monitor SCM repository",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/ScmRepositories/searchByTag`"
+					},
+					"response": []
+				},
+				{
+					"name": "Unmonitor SCM repository",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/ScmRepositories/searchByTag`"
+					},
+					"response": []
+				},
+				{
+					"name": "Monitor SCM repository branch",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/ScmRepositories/searchByTag`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unmonitor SCM repository branch",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/ScmRepositories/searchByTag`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add tag to SCM repository",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`POST /rest-api/v1/ScmRepositories/searchByTag`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List SCM repository tags",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/ScmRepositories/searchByTag`"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove tag from SCM repository",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/ScmRepositories/searchByTag/:scmRepositoryKey/:tagName",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"ScmRepositories",
+								"searchByTag",
+								":scmRepositoryKey",
+								":tagName"
+							],
+							"variable": [
+								{
+									"key": "scmRepositoryKey",
+									"value": "",
+									"description": "(required)"
+								},
+								{
+									"key": "tagName",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/ScmRepositories/searchByTag`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Secrets",
+			"item": [
+				{
+					"name": "List Secrets risks V1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/secrets?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"secrets"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/secrets`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get risk based on risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/secrets/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"secrets",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/secrets`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by repository",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/secrets/stats/repositories?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"secrets",
+								"stats",
+								"repositories"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/secrets/stats/repositories`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/secrets/stats/applications?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"secrets",
+								"stats",
+								"applications"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/secrets/stats/applications`"
+					},
+					"response": []
+				},
+				{
+					"name": "List risk statistics by application group",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/risks/secrets/stats/applicationGroups?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"risks",
+								"secrets",
+								"stats",
+								"applicationGroups"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/risks/secrets/stats/applicationGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "List Secrets risks V2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks/secrets?filters=&skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks",
+								"secrets"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v2/risks/secrets`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get risk based on risk ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks/secrets/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks",
+								"secrets",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v2/risks/secrets`"
+					},
+					"response": []
+				},
+				{
+					"name": "Change the status of a risk",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks/secrets/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks",
+								"secrets",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v2/risks/secrets`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change risk level between low to critical",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v2/risks/secrets/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v2",
+								"risks",
+								"secrets",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v2/risks/secrets`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Secrets risks V3",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v3/risks/secrets?filters=&next=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v3",
+								"risks",
+								"secrets"
+							],
+							"query": [
+								{
+									"key": "filters",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "next",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v3/risks/secrets`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Upload Findings",
+			"item": [
+				{
+					"name": "Upload security findings from an external tool",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/uploadFindings",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"uploadFindings"
+							]
+						},
+						"description": "`POST /rest-api/v1/uploadFindings`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User Groups",
+			"item": [
+				{
+					"name": "List groups",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/roleGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "Create user group",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups"
+							]
+						},
+						"description": "`POST /rest-api/v1/roleGroups`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get group by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/roleGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "Update group",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/roleGroups`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete group",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`DELETE /rest-api/v1/roleGroups`"
+					},
+					"response": []
+				},
+				{
+					"name": "Assign user to group",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups/:key",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups",
+								":key"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/roleGroups`\n\nThis operation takes a JSON request body.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unassign user from group",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleGroups/:key/:userId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleGroups",
+								":key",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "key",
+									"value": "",
+									"description": "(required)"
+								},
+								{
+									"key": "userId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`PUT /rest-api/v1/roleGroups`"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "List users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleUsers?skip=&pageSize=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleUsers"
+							],
+							"query": [
+								{
+									"key": "skip",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								},
+								{
+									"key": "pageSize",
+									"value": "",
+									"disabled": true,
+									"description": ""
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/roleUsers`"
+					},
+					"response": []
+				},
+				{
+					"name": "Get user by key",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/rest-api/v1/roleUsers/:userId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest-api",
+								"v1",
+								"roleUsers",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "",
+									"description": "(required)"
+								}
+							]
+						},
+						"description": "`GET /rest-api/v1/roleUsers`"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

@@ -14,13 +14,30 @@ apiiro-api-postman-collection/
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── .gitignore
-├── collections/                              # Postman Collection v2.1 file
-│   └── Apiiro-REST-API.postman_collection.json
-├── environments/                             # Postman Environment template
-│   └── Apiiro_Environment.postman_environment.json
+├── collections/                              # Postman Collection v2.1 files
+│   ├── Apiiro-REST-API.postman_collection.json          # Prod (app.apiiro.com) — for customer handoff
+│   └── staging/
+│       └── Apiiro-REST-API-Staging.postman_collection.json  # Staging (app-staging.apiiro.com) — internal use
+├── environments/                             # Postman Environment templates
+│   ├── Apiiro_Environment.postman_environment.json          # Prod
+│   └── staging/
+│       └── Apiiro_Staging_Environment.postman_environment.json  # Staging
 └── docs/                                     # Additional documentation
     └── API_GUIDE.md
 ```
+
+---
+
+## Prod vs. Staging
+
+There are two parallel sets of collection/environment files:
+
+| Set | Base URL | Intended audience |
+|-----|----------|--------------------|
+| **Prod** (`collections/Apiiro-REST-API.postman_collection.json`) | `https://app.apiiro.com` | Customer handoff — this is the set to share externally. |
+| **Staging** (`collections/staging/Apiiro-REST-API-Staging.postman_collection.json`) | `https://app-staging.apiiro.com` | Internal — colleagues testing against the staging environment. |
+
+Both sets have identical requests/folders; only the collection name, id, and default `baseUrl` differ. Import whichever pair (collection + matching environment) fits what you're doing — don't mix a prod collection with the staging environment or vice versa.
 
 ---
 
