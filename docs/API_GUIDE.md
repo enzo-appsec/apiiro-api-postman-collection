@@ -1,8 +1,10 @@
 # Apiiro REST API — Plain-English Guide
 
-A getting-started guide for the Apiiro REST API, written for someone new to the platform. It pairs with the Postman collection in this folder (`Apiiro-REST-API.postman_collection.json`), which already contains all 137 endpoints organized into folders.
+A getting-started guide for the Apiiro REST API, written for someone new to the platform. It pairs with the prod Postman collection (`collections/Apiiro-REST-API.postman_collection.json`), which already contains all 137 endpoints organized into folders.
 
 Source: the official Apiiro docs at https://docs.apiiro.com/api (and the OpenAPI spec at https://docs.apiiro.com/openapi.yaml).
+
+> Everything in this guide — auth, request organization, versioning, pagination, filtering, error codes, the path quirk in §9 — applies identically to the staging collection/environment in `collections/staging/` and `environments/staging/`. Only the collection name and `baseUrl` differ; swap in the staging pair if that's what you have imported and follow along the same way.
 
 ---
 
@@ -190,8 +192,8 @@ Separately from the REST API, Apiiro can **push** data to you via webhooks — u
 
 ## 11. Quick start in Postman
 
-1. Import `Apiiro-REST-API.postman_collection.json` (Postman > Import).
-2. Open the collection > **Variables** tab. Paste your token into `apiToken`. Confirm `baseUrl` (default `https://app.apiiro.com`, or your on-prem URL).
+1. Import `Apiiro-REST-API.postman_collection.json` (Postman > Import). Testing against staging instead? Import `collections/staging/Apiiro-REST-API-Staging.postman_collection.json` and its matching environment in `environments/staging/` — same steps from here on.
+2. Open the collection > **Variables** tab. Paste your token into `apiToken`. Confirm `baseUrl` (default `https://app.apiiro.com` for prod, `https://app-staging.apiiro.com` for staging, or your on-prem URL).
 3. Open **OSS > List OSS Security risks V2** (or **All > List risks V2**) and hit **Send**. You should get JSON back.
 4. Add a filter: in the request's Params tab, enable `filters` and try `filters[RiskLevel]=Critical` (or edit the raw URL). Re-send.
 5. For large result sets, use `pageSize` and follow `next` (v2/v3) or increment `skip` (v1).

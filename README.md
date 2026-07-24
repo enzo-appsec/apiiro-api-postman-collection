@@ -174,6 +174,8 @@ Set `baseUrl` in the Postman environment — all requests reference it via `{{ba
 
 ## Tips for SAs
 
+> Everything below (demo flow, filters, pagination, variable-capture script, troubleshooting) applies the same way whether you're on the prod set or the [staging set](#prod-vs-staging) — just make sure the matching environment is selected.
+
 ### Demo Workflow
 
 A typical Apiiro demo flow:
